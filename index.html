@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SparkClean Services | Professional Home Cleaning in East Legon, Accra</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .page {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .page.active {
+            display: block;
+            opacity: 1;
+            animation: fadeIn 0.8s ease forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .nav-link {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #3b82f6;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        .nav-link:hover {
+            color: #3b82f6;
+        }
+        
+        .nav-link.active {
+            font-weight: 600;
+            color: #3b82f6;
+        }
+        
+        .service-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform: translateY(0);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .counter {
+            font-weight: 700;
+            color: #3b82f6;
+        }
+        
+        .animate-counter {
+            transition: all 1s ease-out;
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .slide-in-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.8s ease;
+        }
+        
+        .slide-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .slide-in-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.8s ease;
+        }
+        
+        .slide-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .sticky-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            animation: slideDown 0.5s ease;
+        }
+        
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+        
+        .swiper {
+            width: 100%;
+            height: 500px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .swiper-slide {
+            position: relative;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .swiper-slide::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.7));
+        }
+        
+        .slide-content {
+            position: absolute;
+            bottom: 50px;
+            left: 50px;
+            color: white;
+            z-index: 10;
+            max-width: 600px;
+        }
+        
+        .contact-form input, .contact-form textarea, .contact-form select {
+            border: 1px solid #d1d5db;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-form input:focus, .contact-form textarea:focus, .contact-form select:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(to right, #3b82f6, #1d4ed8);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+        }
+        
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.7s ease;
+        }
+        
+        .btn-primary:hover::after {
+            left: 100%;
+        }
+        
+        .stats-section {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            top: -150px;
+            right: -150px;
+        }
+        
+        .stats-section::after {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            bottom: -100px;
+            left: -100px;
+        }
+        
+        .stat-card {
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: scale(1.05);
+        }
+        
+        @media (max-width: 768px) {
+            .swiper {
+                height: 350px;
+            }
+            
+            .slide-content {
+                bottom: 30px;
+                left: 20px;
+                right: 20px;
+            }
+            
+            .slide-content h3 {
+                font-size: 1.5rem;
+            }
+            
+            .mobile-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: white;
+                padding: 1rem;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            }
+            
+            .mobile-menu.active {
+                display: block;
+                animation: fadeIn 0.3s ease;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav id="navbar" class="bg-white py-4 px-6 flex justify-between items-center relative z-50">
+        <div class="flex items-center">
+            <i class="fas fa-sparkles text-blue-500 text-2xl mr-2"></i>
+            <h1 class="text-2xl font-bold text-gray-800">SparkClean Services</h1>
+        </div>
+        
+        <div class="hidden md:flex space-x-6">
+            <div class="nav-link active" data-page="home">Home</div>
+            <div class="nav-link" data-page="services">Services</div>
+            <div class="nav-link" data-page="contact">Contact</div>
+            <button id="book-now-nav" class="btn-primary text-white font-bold py-2 px-6 rounded-lg">
+                Book Now
+            </button>
+        </div>
+        
+        <!-- Mobile menu button -->
+        <div class="md:hidden">
+            <button id="mobile-menu-button" class="text-gray-800 focus:outline-none">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="mobile-menu md:hidden">
+            <div class="flex flex-col space-y-4 py-4">
+                <div class="nav-link active text-lg" data-page="home">Home</div>
+                <div class="nav-link text-lg" data-page="services">Services</div>
+                <div class="nav-link text-lg" data-page="contact">Contact</div>
+                <button id="book-now-mobile" class="btn-primary text-white font-bold py-3 px-6 rounded-lg w-full">
+                    Book Now
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <!-- Image Carousel -->
+        <div class="swiper mySwiper fade-in">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide" style="background-image: url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2072&q=80')">
+                    <div class="slide-content">
+                        <h3 class="text-4xl font-bold mb-4">Professional Home Cleaning</h3>
+                        <p class="text-xl">Experience the sparkle with our premium cleaning services in East Legon, Accra</p>
+                    </div>
+                </div>
+                <div class="swiper-slide" style="background-image: url('https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80')">
+                    <div class="slide-content">
+                        <h3 class="text-4xl font-bold mb-4">Deep Cleaning Specialists</h3>
+                        <p class="text-xl">We tackle the toughest dirt and grime, leaving your home spotless</p>
+                    </div>
+                </div>
+                <div class="swiper-slide" style="background-image: url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80')">
+                    <div class="slide-content">
+                        <h3 class="text-4xl font-bold mb-4">Home Organizing Experts</h3>
+                        <p class="text-xl">Transform cluttered spaces into organized, functional areas</p>
+                    </div>
+                </div>
+                <div class="swiper-slide" style="background-image: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2053&q=80')">
+                    <div class="slide-content">
+                        <h3 class="text-4xl font-bold mb-4">Move In/Out Cleaning</h3>
+                        <p class="text-xl">Fresh start with our comprehensive move-in/out cleaning services</p>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-button-next text-white"></div>
+            <div class="swiper-button-prev text-white"></div>
+            <div class="swiper-pagination"></div>
+        </div>
+
+        <div class="max-w-6xl mx-auto px-4 py-12">
+            <div class="text-center mb-12 slide-in-left">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Professional Home Cleaning & Organizing</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Serving East Legon, Accra with reliable, high-quality cleaning services that bring sparkle back to your home.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 mb-12">
+                <div class="bg-white p-8 rounded-xl shadow-md slide-in-left">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Why Choose SparkClean?</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>Professional, vetted cleaning staff</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>Eco-friendly cleaning products</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>Flexible scheduling to suit your needs</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>100% satisfaction guarantee</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>Affordable pricing with no hidden fees</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                            <span>Insured and bonded for your peace of mind</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="bg-blue-50 p-8 rounded-xl shadow-md slide-in-right">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Our Location</h3>
+                    <p class="text-gray-700 mb-4">Based in East Legon, Accra, we proudly serve the local community with professional cleaning services. Our team is familiar with the area and committed to providing exceptional service to our neighbors.</p>
+                    <div class="flex items-center text-gray-700 mb-4">
+                        <i class="fas fa-map-marker-alt text-blue-500 mr-3"></i>
+                        <span>East Legon, Accra, Ghana</span>
+                    </div>
+                    <div class="mt-6">
+                        <h4 class="font-bold text-gray-800 mb-2">Service Areas:</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-white px-3 py-1 rounded-full text-sm">East Legon</span>
+                            <span class="bg-white px-3 py-1 rounded-full text-sm">Trasacco</span>
+                            <span class="bg-white px-3 py-1 rounded-full text-sm">Cantonments</span>
+                            <span class="bg-white px-3 py-1 rounded-full text-sm">Airport Residential</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Animated Stats -->
+            <div class="stats-section text-white rounded-2xl p-8 mb-12">
+                <h3 class="text-3xl font-bold text-center mb-10">Our Impact in Numbers</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <div class="stat-card text-center">
+                        <div class="text-5xl font-bold mb-2 counter" data-count="850">0</div>
+                        <div class="text-xl">Happy Clients</div>
+                    </div>
+                    <div class="stat-card text-center">
+                        <div class="text-5xl font-bold mb-2 counter" data-count="2450">0</div>
+                        <div class="text-xl">Homes Cleaned</div>
+                    </div>
+                    <div class="stat-card text-center">
+                        <div class="text-5xl font-bold mb-2 counter" data-count="98">0</div>
+                        <div class="text-xl">% Satisfaction</div>
+                    </div>
+                    <div class="stat-card text-center">
+                        <div class="text-5xl font-bold mb-2 counter" data-count="15">0</div>
+                        <div class="text-xl">Team Members</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center fade-in">
+                <button id="book-now-btn" class="btn-primary text-white font-bold py-4 px-10 rounded-lg text-xl">
+                    <i class="fas fa-calendar-check mr-2"></i> Book a Cleaning Service Now
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Page -->
+    <div id="services" class="page">
+        <div class="max-w-6xl mx-auto px-4 py-12">
+            <h2 class="text-4xl font-bold text-gray-800 mb-4 text-center slide-in-left">Our Cleaning Services</h2>
+            <p class="text-xl text-gray-600 mb-10 text-center slide-in-right">Comprehensive cleaning solutions tailored to your needs</p>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service 1 -->
+                <div class="service-card bg-white p-6 rounded-xl shadow-md border border-gray-100 fade-in">
+                    <div class="text-blue-500 text-4xl mb-4">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Regular Home Cleaning</h3>
+                    <p class="text-gray-600 mb-4">Thorough cleaning of all living areas, bedrooms, bathrooms, and kitchens to maintain a consistently clean home.</p>
+                    <ul class="text-gray-700 mb-4">
+                        <li class="flex items-center mb-2">
+                            <i class="fas fa-check text-green-500 mr-2 text-sm"></i>
+                            <span>Dusting and vacuuming</span>
+                        </li>
+                        <li class="flex items-center mb-2">
+                            <i class="fas fa-check text-green-500 mr-2 text-sm"></i>
+                            <span>Bathroom sanitization</span>
+                        </li>
+                        <li class="flex items-center mb-2">
+                            <i class="fas fa-check text-green-500 mr-2 text-sm"></i>
+                            <span>Kitchen deep clean</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2 text-sm"></i>
+                            <span>Floor mopping</span>
+                        </li>
+                    </ul>
+                    <div class="font-bold text-blue-600 text-lg">From GHS 150</div>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="service-card bg-white p-6 rounded-xl shadow-md border border-gray-100 fade-in">
+                    <div class="text-blue-500 text-4xl mb-4">
+                        <i class="fas fa-broom"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Deep Cleaning</h3>
+                    <p class="text-gray-600 mb-4">Intensive cleaning service targeting hard-to-reach areas and built-up grime for a spotless home environment.</p>
+                    <ul class="text-gray-700 mb-4">
+                        <li class="flex items-center mb-2">
+                            <i class="fas fa-check text-green-500 mr-2 text-sm"></i>
+                            <span>Inside appliances</span>
+                        </li>
+                        <li class="flex items-center mb-2">
+                            <i class="fas fa-check text-green-500 mr-2 text-sm"></i>
+                            <span>Window cleaning</span>
+                        </li>
+                        <li class="flex items-center mb-2">
+                            <i class="fas fa-check text-green-500 mr-2 text-sm"></i>
+                            <span>Detailed floor care</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2 text-sm"></i>
+                            <span>Grout and tile cleaning</span>
+                        </li>
+                    </ul>
+                    <div class="font-bold text-blue-600 text-lg">From GHS 350</div>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="service-card bg-white p-6 rounded-xl shadow-md border border-gray-100 fade-in">
+                    <div class="text-blue-500 text-4xl mb-4">
+                        <i class="fas fa-boxes-stacked"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Home Organizing</h3>
+                    <p class="text-gray-600 mb-4">Transform cluttered spaces into organized, functional areas with our professional organizing services.</p>
+                    <ul class="text-gray-700 mb-4">
+                        <li class="flex items-center mb-2">
+                            <i class="fas fa-check text-green-500 mr-2 text-sm"></i>
+                            <span>Closet organization</span>
+                        </li>
+                        <li class="flex items-center mb-2">
+                            <i class="fas fa-check text-green-500 mr-2 text-sm"></i>
+                            <span>Pantry optimization</span>
+                        </li>
+                        <li class="flex items-center mb-2">
+                            <i class="fas fa-check text-green-500 mr-2 text-sm"></i>
+                            <span>Decluttering services</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2 text-sm"></i>
+                            <span>Storage solutions</span>
+                        </li>
+                    </ul>
+                    <div class="font-bold text-blue-600 text-lg">From GHS 250</div>
+                </div>
+                
+                <!-- Service 4 -->
+                <div class="service-card bg-white p-6 rounded-xl shadow-md border border-gray-100 fade-in">
+                    <div class="text-blue-500 text-4xl mb-4">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Move In/Out Cleaning</h3>
+                    <p class="text-gray-600 mb-4">Complete cleaning service for homes before moving in or after moving out to ensure a fresh start.</p>
+                    <ul class="text-gray-700 mb-4">
+                        <li class="flex items-center mb-2">
+                            <i class="fas fa-check text-green-500 mr-2 text-sm"></i>
+                            <span>Full interior cleaning</span>
+                        </li>
+                        <li class="flex items-center mb-2">
+                            <i class="fas fa-check text-green-500 mr-2 text-sm"></i>
+                            <span>Cabinets and drawers</span>
+                        </li>
+                        <li class="flex items-center mb-2">
+                            <i class="fas fa-check text-green-500 mr-2 text-sm"></i>
+                            <span>Appliance deep clean</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2 text-sm"></i>
+                            <span>Wall washing</span>
+                        </li>
+                    </ul>
+                    <div class="font-bold text-blue-600 text-lg">From GHS 450</div>
+                </div>
+                
+                <!-- Service 5 -->
+                <div class="service-card bg-white p-6 rounded-xl shadow-md border border-gray-100 fade-in">
+                    <div class="text-blue-500 text-4xl mb-4">
+                        <i class="fas fa-spray-can-sparkles"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Specialized Cleaning</h3>
+                    <p class="text-gray-600 mb-4">Targeted cleaning services for specific needs including carpet cleaning, upholstery, and post-renovation cleaning.</p>
+                    <ul class="text-gray-700 mb-4">
+                        <li class="flex items-center mb-2">
+                            <i class="fas fa-check text-green-500 mr-2 text-sm"></i>
+                            <span>Carpet cleaning</span>
+                        </li>
+                        <li class="flex items-center mb-2">
+                            <i class="fas fa-check text-green-500 mr-2 text-sm"></i>
+                            <span>Upholstery cleaning</span>
+                        </li>
+                        <li class="flex items-center mb-2">
+                            <i class="fas fa-check text-green-500 mr-2 text-sm"></i>
+                            <span>Post-renovation clean-up</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2 text-sm"></i>
+                            <span>Window washing</span>
+                        </li>
+                    </ul>
+                    <div class="font-bold text-blue-600 text-lg">From GHS 200</div>
+                </div>
+                
+                <!-- Service 6 -->
+                <div class="service-card bg-white p-6 rounded-xl shadow-md border border-gray-100 fade-in">
+                    <div class="text-blue-500 text-4xl mb-4">
+                        <i class="fas fa-calendar-star"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Custom Cleaning Plans</h3>
+                    <p class="text-gray-600 mb-4">Personalized cleaning schedules and services tailored to your specific needs, preferences, and budget.</p>
+                    <ul class="text-gray-700 mb-4">
+                        <li class="flex items-center mb-2">
+                            <i class="fas fa-check text-green-500 mr-2 text-sm"></i>
+                            <span>Flexible scheduling</span>
+                        </li>
+                        <li class="flex items-center mb-2">
+                            <i class="fas fa-check text-green-500 mr-2 text-sm"></i>
+                            <span>Custom task list</span>
+                        </li>
+                        <li class="flex items-center mb-2">
+                            <i class="fas fa-check text-green-500 mr-2 text-sm"></i>
+                            <span>Priority areas focus</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2 text-sm"></i>
+                            <span>Regular maintenance plans</span>
+                        </li>
+                    </ul>
+                    <div class="font-bold text-blue-600 text-lg">Custom Quote</div>
+                </div>
+            </div>
+            
+            <div class="mt-12 bg-blue-50 p-8 rounded-2xl slide-in-left">
+                <h3 class="text-2xl font-bold text-gray-800 mb-4">How Our Service Works</h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="text-center">
+                        <div class="bg-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-calendar-check text-blue-500 text-2xl"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-800 mb-2">1. Schedule</h4>
+                        <p class="text-gray-600">Book your service online or by phone at your convenience</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-user-check text-blue-500 text-2xl"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-800 mb-2">2. Service</h4>
+                        <p class="text-gray-600">Our professional team arrives equipped and ready to clean</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-sparkles text-blue-500 text-2xl"></i>
+                        </div>
+                        <h4 class="font-bold text-gray-800 mb-2">3. Enjoy</h4>
+                        <p class="text-gray-600">Relax in your sparkling clean home with our satisfaction guarantee</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact" class="page">
+        <div class="max-w-6xl mx-auto px-4 py-12">
+            <h2 class="text-4xl font-bold text-gray-800 mb-4 text-center slide-in-left">Contact SparkClean Services</h2>
+            <p class="text-xl text-gray-600 mb-10 text-center slide-in-right">Get in touch to schedule a cleaning service or request a free quote</p>
+            
+            <div class="grid md:grid-cols-2 gap-10">
+                <div class="slide-in-left">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">Contact Information</h3>
+                    
+                    <div class="space-y-6 mb-8">
+                        <div class="flex items-start">
+                            <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-map-marker-alt text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Our Location</h4>
+                                <p class="text-gray-600">East Legon, Accra, Ghana</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-phone text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Call Us</h4>
+                                <p class="text-gray-600">+233 24 123 4567</p>
+                                <p class="text-gray-600">+233 50 987 6543</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-envelope text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Email Us</h4>
+                                <p class="text-gray-600">info@sparkcleanservices.com</p>
+                                <p class="text-gray-600">bookings@sparkcleanservices.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-blue-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-clock text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Business Hours</h4>
+                                <p class="text-gray-600">Monday - Friday: 7:00 AM - 8:00 PM</p>
+                                <p class="text-gray-600">Saturday - Sunday: 8:00 AM - 6:00 PM</p>
+                                <p class="text-gray-600 text-sm mt-1">*Emergency services available outside hours</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-blue-50 p-6 rounded-xl mb-6">
+                        <h4 class="font-bold text-gray-800 mb-3">Why Choose Us?</h4>
+                        <p class="text-gray-700 mb-3">SparkClean Services is committed to providing exceptional cleaning services with attention to detail, reliable staff, and eco-friendly products. Your satisfaction is our priority.</p>
+                        <p class="text-gray-700">We offer a 100% satisfaction guarantee - if you're not happy with our service, we'll return to fix it at no additional cost.</p>
+                    </div>
+                    
+                    <div class="flex space-x-4">
+                        <a href="#" class="bg-blue-600 text-white p-3 rounded-full hover:bg-blue-700 transition">
+                            <i class="fab fa-whatsapp text-xl"></i>
+                        </a>
+                        <a href="#" class="bg-blue-500 text-white p-3 rounded-full hover:bg-blue-600 transition">
+                            <i class="fab fa-facebook-f text-xl"></i>
+                        </a>
+                        <a href="#" class="bg-pink-500 text-white p-3 rounded-full hover:bg-pink-600 transition">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="bg-gray-800 text-white p-3 rounded-full hover:bg-gray-900 transition">
+                            <i class="fab fa-tiktok text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="slide-in-right">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">Send Us a Message</h3>
+                    
+                    <form id="contactForm" class="contact-form space-y-4">
+                        <div>
+                            <label for="name" class="block text-gray-700 mb-2">Full Name *</label>
+                            <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="email" class="block text-gray-700 mb-2">Email Address *</label>
+                                <input type="email" id="email" name="email" required placeholder="Enter your email">
+                            </div>
+                            
+                            <div>
+                                <label for="phone" class="block text-gray-700 mb-2">Phone Number *</label>
+                                <input type="tel" id="phone" name="phone" required placeholder="Enter your phone number">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="service" class="block text-gray-700 mb-2">Service Interested In *</label>
+                            <select id="service" name="service" class="w-full border border-gray-300 rounded-lg p-3" required>
+                                <option value="">Select a service</option>
+                                <option value="regular">Regular Home Cleaning</option>
+                                <option value="deep">Deep Cleaning</option>
+                                <option value="organizing">Home Organizing</option>
+                                <option value="move">Move In/Out Cleaning</option>
+                                <option value="specialized">Specialized Cleaning</option>
+                                <option value="custom">Custom Cleaning Plan</option>
+                                <option value="quote">Request a Quote</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="date" class="block text-gray-700 mb-2">Preferred Service Date</label>
+                            <input type="date" id="date" name="date" class="w-full border border-gray-300 rounded-lg p-3">
+                        </div>
+                        
+                        <div>
+                            <label for="message" class="block text-gray-700 mb-2">Message *</label>
+                            <textarea id="message" name="message" rows="5" required placeholder="Tell us about your cleaning needs, property size, and any specific requirements..."></textarea>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <input type="checkbox" id="newsletter" name="newsletter" class="mr-3">
+                            <label for="newsletter" class="text-gray-700">Subscribe to our newsletter for cleaning tips and special offers</label>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary text-white font-bold py-4 px-6 rounded-lg w-full text-lg">
+                            <i class="fas fa-paper-plane mr-2"></i> Send Message
+                        </button>
+                    </form>
+                    
+                    <div id="formMessage" class="mt-4 hidden p-4 rounded-lg"></div>
+                    
+                    <div class="mt-8 p-6 bg-green-50 rounded-xl">
+                        <h4 class="font-bold text-gray-800 mb-2">What Happens Next?</h4>
+                        <ol class="list-decimal pl-5 text-gray-700 space-y-1">
+                            <li>We'll contact you within 2 hours to confirm details</li>
+                            <li>Receive a customized quote based on your needs</li>
+                            <li>Schedule your preferred date and time</li>
+                            <li>Our team arrives ready to sparkle your home!</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i class="fas fa-sparkles text-blue-400 text-2xl mr-2"></i>
+                        <h2 class="text-2xl font-bold">SparkClean Services</h2>
+                    </div>
+                    <p class="text-gray-400 mb-4">Professional home cleaning and organizing in East Legon, Accra. Bringing the sparkle back to your home since 2018.</p>
+                    <div class="flex space-x-4">
+                        <i class="fab fa-facebook-f text-gray-400 hover:text-white cursor-pointer"></i>
+                        <i class="fab fa-twitter text-gray-400 hover:text-white cursor-pointer"></i>
+                        <i class="fab fa-instagram text-gray-400 hover:text-white cursor-pointer"></i>
+                        <i class="fab fa-whatsapp text-gray-400 hover:text-white cursor-pointer"></i>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="nav-link text-gray-400 hover:text-white" data-page="home">Home</a></li>
+                        <li><a href="#" class="nav-link text-gray-400 hover:text-white" data-page="services">Services</a></li>
+                        <li><a href="#" class="nav-link text-gray-400 hover:text-white" data-page="contact">Contact</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">FAQ</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Testimonials</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Our Services</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Regular Cleaning</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Deep Cleaning</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Home Organizing</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Move In/Out Cleaning</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Commercial Cleaning</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 SparkClean Services. All rights reserved. | East Legon, Accra, Ghana</p>
+                <p class="mt-2 text-sm">Designed with <i class="fas fa-heart text-red-500"></i> for clean homes</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Swiper Carousel
+        document.addEventListener('DOMContentLoaded', function() {
+            const swiper = new Swiper('.mySwiper', {
+                direction: 'horizontal',
+                loop: true,
+                autoplay: {
+                    delay: 5000,
+                    disableOnInteraction: false,
+                },
+                pagination: {
+                    el: '.swiper-pagination',
+                    clickable: true,
+                },
+                navigation: {
+                    nextEl: '.swiper-button-next',
+                    prevEl: '.swiper-button-prev',
+                },
+                effect: 'fade',
+                fadeEffect: {
+                    crossFade: true
+                },
+            });
+            
+            // Elements
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pages = document.querySelectorAll('.page');
+            const bookNowBtn = document.getElementById('book-now-btn');
+            const bookNowNav = document.getElementById('book-now-nav');
+            const bookNowMobile = document.getElementById('book-now-mobile');
+            const contactForm = document.getElementById('contactForm');
+            const formMessage = document.getElementById('formMessage');
+            const navbar = document.getElementById('navbar');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const counters = document.querySelectorAll('.counter');
+            
+            // Mobile Menu Toggle
+            mobileMenuButton.addEventListener('click', function() {
+                mobileMenu.classList.toggle('active');
+                const icon = mobileMenuButton.querySelector('i');
+                if (mobileMenu.classList.contains('active')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+            
+            // Close mobile menu when clicking a link
+            document.querySelectorAll('#mobile-menu .nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.remove('active');
+                    mobileMenuButton.querySelector('i').classList.remove('fa-times');
+                    mobileMenuButton.querySelector('i').classList.add('fa-bars');
+                });
+            });
+            
+            // Navigation functionality
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    
+                    // Update active nav link
+                    navLinks.forEach(nav => nav.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show selected page with transition
+                    pages.forEach(page => {
+                        if (page.id === pageId) {
+                            page.classList.add('active');
+                            // Scroll to top of page
+                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                        } else {
+                            page.classList.remove('active');
+                        }
+                    });
+                });
+            });
+            
+            // Book now buttons functionality
+            [bookNowBtn, bookNowNav, bookNowMobile].forEach(button => {
+                if (button) {
+                    button.addEventListener('click', function() {
+                        // Switch to contact page
+                        navLinks.forEach(nav => nav.classList.remove('active'));
+                        document.querySelector('.nav-link[data-page="contact"]').classList.add('active');
+                        
+                        pages.forEach(page => {
+                            page.classList.remove('active');
+                            if (page.id === 'contact') {
+                                page.classList.add('active');
+                            }
+                        });
+                        
+                        // Close mobile menu if open
+                        mobileMenu.classList.remove('active');
+                        mobileMenuButton.querySelector('i').classList.remove('fa-times');
+                        mobileMenuButton.querySelector('i').classList.add('fa-bars');
+                        
+                        // Scroll to form
+                        window.scrollTo({ top: document.getElementById('contact').offsetTop - 80, behavior: 'smooth' });
+                    });
+                }
+            });
+            
+            // Contact form submission
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Get form data
+                    const name = document.getElementById('name').value;
+                    const email = document.getElementById('email').value;
+                    const phone = document.getElementById('phone').value;
+                    const service = document.getElementById('service').value;
+                    const message = document.getElementById('message').value;
+                    
+                    // Simple validation
+                    if (!name || !email || !phone || !service || !message) {
+                        showFormMessage('Please fill in all required fields.', 'error');
+                        return;
+                    }
+                    
+                    // Show loading state
+                    const submitBtn = contactForm.querySelector('button[type="submit"]');
+                    const originalText = submitBtn.innerHTML;
+                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Sending...';
+                    submitBtn.disabled = true;
+                    
+                    // Simulate API call
+                    setTimeout(() => {
+                        // In a real application, you would send this data to a server
+                        showFormMessage(`Thank you ${name}! Your booking request has been received. We'll contact you at ${phone} within 2 hours to confirm your ${service} service.`, 'success');
+                        
+                        // Reset form
+                        contactForm.reset();
+                        
+                        // Reset button
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.disabled = false;
+                    }, 1500);
+                });
+            }
+            
+            function showFormMessage(message, type) {
+                formMessage.textContent = message;
+                formMessage.className = 'mt-4 p-4 rounded-lg';
+                
+                if (type === 'error') {
+                    formMessage.classList.add('bg-red-100', 'text-red-700', 'border', 'border-red-300');
+                } else {
+                    formMessage.classList.add('bg-green-100', 'text-green-700', 'border', 'border-green-300');
+                }
+                
+                formMessage.classList.remove('hidden');
+                
+                // Hide message after 5 seconds
+                setTimeout(() => {
+                    formMessage.classList.add('hidden');
+                }, 5000);
+            }
+            
+            // Sticky navigation on scroll
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 100) {
+                    navbar.classList.add('sticky-nav');
+                } else {
+                    navbar.classList.remove('sticky-nav');
+                }
+                
+                // Trigger scroll animations
+                triggerScrollAnimations();
+            });
+            
+            // Animated counters
+            function animateCounter(counter) {
+                const target = parseInt(counter.getAttribute('data-count'));
+                const duration = 2000; // 2 seconds
+                const increment = target / (duration / 16); // 60fps
+                let current = 0;
+                
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        counter.textContent = target;
+                        if (target === 98) counter.textContent = target + '%';
+                        clearInterval(timer);
+                    } else {
+                        counter.textContent = Math.floor(current);
+                        if (target === 98) counter.textContent = Math.floor(current) + '%';
+                    }
+                }, 16);
+            }
+            
+            // Scroll animation trigger
+            function triggerScrollAnimations() {
+                // Animate elements when they come into view
+                const fadeElements = document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right');
+                
+                fadeElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 150;
+                    
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        element.classList.add('visible');
+                        
+                        // Trigger counter animation for stats
+                        if (element.classList.contains('stats-section') || element.parentElement.classList.contains('stats-section')) {
+                            counters.forEach(counter => {
+                                if (parseInt(counter.textContent) === 0) {
+                                    animateCounter(counter);
+                                }
+                            });
+                        }
+                    }
+                });
+            }
+            
+            // Initialize scroll animations on load
+            window.addEventListener('load', triggerScrollAnimations);
+            
+            // Initialize counters to 0
+            counters.forEach(counter => {
+                if (counter.getAttribute('data-count') === '98') {
+                    counter.textContent = '0%';
+                } else {
+                    counter.textContent = '0';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
